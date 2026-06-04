@@ -27,32 +27,43 @@ to its text, virtualizing long text lists, or laying out inline rich text with c
 
 ## Install
 
-The skill is a single Markdown file at [`skills/pretext/SKILL.md`](skills/pretext/SKILL.md). Put it
-where Claude Code discovers skills.
+### Recommended: install as a plugin
 
-### Personal (available in every project)
+This repo is a Claude Code plugin marketplace. Inside Claude Code, run:
+
+```text
+/plugin marketplace add GuyNachshon/pretext-claude-skill
+/plugin install pretext-skill@pretext-claude-skill
+```
+
+That's it — no cloning, no file copying. The skill activates automatically when relevant.
+Later, update to the latest version with:
+
+```text
+/plugin update pretext-skill@pretext-claude-skill
+```
+
+### Manual: copy the SKILL.md
+
+If you'd rather not use the plugin system, the skill is a single Markdown file at
+[`plugins/pretext-skill/skills/pretext/SKILL.md`](plugins/pretext-skill/skills/pretext/SKILL.md).
+Put it where Claude Code discovers skills.
+
+Personal (available in every project):
 
 ```sh
 git clone https://github.com/GuyNachshon/pretext-claude-skill.git
-cp -r pretext-claude-skill/skills/pretext ~/.claude/skills/pretext
+cp -r pretext-claude-skill/plugins/pretext-skill/skills/pretext ~/.claude/skills/pretext
 ```
 
-Or symlink it so you can `git pull` updates in place:
+Project-scoped (committed to a repo, shared with your team) — copy it into the repo's
+`.claude/skills/` so it travels with the code:
 
 ```sh
-git clone https://github.com/GuyNachshon/pretext-claude-skill.git ~/src/pretext-claude-skill
-ln -s ~/src/pretext-claude-skill/skills/pretext ~/.claude/skills/pretext
+cp -r pretext-claude-skill/plugins/pretext-skill/skills/pretext <your-repo>/.claude/skills/pretext
 ```
 
-### Project-scoped (committed to a repo, shared with your team)
-
-Copy it into the repo's `.claude/skills/` so it travels with the code:
-
-```sh
-cp -r pretext-claude-skill/skills/pretext <your-repo>/.claude/skills/pretext
-```
-
-Restart Claude Code (or start a new session) so it picks up the new skill.
+Restart Claude Code (or start a new session) so it picks up a manually-copied skill.
 
 ## Verifying it loaded
 
@@ -64,8 +75,9 @@ the `prepare()` / `layout()` split.
 
 The API names in the skill are verified against `@chenglou/pretext`'s published exports
 (`src/layout.ts`, `src/rich-inline.ts`). If pretext ships a new minor with API changes, update
-[`skills/pretext/SKILL.md`](skills/pretext/SKILL.md) — but keep concrete signatures pointing back to
-pretext's README rather than copying them here.
+[`plugins/pretext-skill/skills/pretext/SKILL.md`](plugins/pretext-skill/skills/pretext/SKILL.md)
+(and bump `version` in `plugins/pretext-skill/.claude-plugin/plugin.json`) — but keep concrete
+signatures pointing back to pretext's README rather than copying them here.
 
 ## License
 

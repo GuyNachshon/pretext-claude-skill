@@ -1,0 +1,15 @@
+{
+  "name": "pretext-claude-skill",
+  "description": "Claude Code skill(s) for working with @chenglou/pretext.",
+  "owner": {
+    "name": "Guy Nachshon",
+    "url": "https://github.com/GuyNachshon"
+  },
+  "plugins": [
+    {
+      "name": "pretext-skill",
+      "source": "./plugins/pretext-skill",
+      "description": "Claude Code skill for using @chenglou/pretext — DOM-free multiline text measurement & layout."
+    }
+  ]
+}

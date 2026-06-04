@@ -1,0 +1,14 @@
+{
+  "name": "pretext-skill",
+  "displayName": "Pretext Usage Skill",
+  "version": "0.1.0",
+  "description": "Teaches Claude Code how to use @chenglou/pretext for DOM-free multiline text measurement and layout.",
+  "author": {
+    "name": "Guy Nachshon",
+    "url": "https://github.com/GuyNachshon"
+  },
+  "homepage": "https://github.com/GuyNachshon/pretext-claude-skill",
+  "repository": "https://github.com/GuyNachshon/pretext-claude-skill",
+  "license": "MIT",
+  "keywords": ["pretext", "text-layout", "text-measurement", "typography", "canvas"]
+}
